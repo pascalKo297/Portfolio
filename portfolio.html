@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio | Webmaster & Marketing Digital</title>
+  <meta name="description" content="Portfolio de démonstration : création de sites web, SEO, landing pages et acquisition." />
+
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#101a33;
+      --panel2:#0f1730;
+      --text:#e9eefc;
+      --muted:#b8c2e3;
+      --brand:#6ea8fe;
+      --brand2:#8b5cf6;
+      --ok:#22c55e;
+      --warn:#fbbf24;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 18px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 28px;
+      --max: 1120px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(139,92,246,.35), transparent 55%),
+        radial-gradient(700px 450px at 90% 0%, rgba(110,168,254,.35), transparent 55%),
+        linear-gradient(180deg, var(--bg), #070a14 70%);
+      color:var(--text);
+      line-height:1.45;
+    }
+
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    /* Layout */
+    .container{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .grid{display:grid; gap:18px}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+    .pill{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:14px;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:50%;
+      background:linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 0 0 4px rgba(110,168,254,.12);
+    }
+
+    /* Navbar */
+    header{
+      position:sticky; top:0; z-index:50;
+      background: rgba(7,10,20,.55);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(10px);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .brand .logo{
+      width:34px;height:34px;border-radius:12px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 14px 30px rgba(110,168,254,.25);
+    }
+    .navlinks{display:flex; gap:14px; align-items:center}
+    .navlinks a{
+      color:var(--muted);
+      font-size:14px;
+      padding:8px 10px;
+      border-radius:12px;
+      border:1px solid transparent;
+    }
+    .navlinks a:hover{
+      color:var(--text);
+      border-color:rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:11px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      font-weight:600;
+      font-size:14px;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.09); border-color:rgba(255,255,255,.20)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(110,168,254,.95), rgba(139,92,246,.95));
+      border-color: rgba(255,255,255,.10);
+      box-shadow: 0 18px 40px rgba(110,168,254,.18);
+    }
+    .btn.primary:hover{filter:brightness(1.05)}
+    .btn.small{padding:9px 12px; border-radius:12px}
+
+    /* Hero */
+    .hero{
+      padding:48px 0 22px;
+    }
+    .hero-wrap{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:20px;
+      align-items:stretch;
+    }
+    .hero-left{padding:26px}
+    .hero h1{
+      margin:14px 0 10px;
+      font-size:42px;
+      line-height:1.05;
+      letter-spacing:-.6px;
+    }
+    .hero p{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:16px;
+      max-width:62ch;
+    }
+    .kpis{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+      margin-top:16px;
+    }
+    .kpi{
+      padding:14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.16);
+    }
+    .kpi .v{font-size:20px; font-weight:800}
+    .kpi .l{font-size:13px; color:var(--muted)}
+    .hero-cta{display:flex; gap:12px; flex-wrap:wrap}
+
+    .hero-right{
+      padding:22px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .profile{
+      display:flex; gap:14px; align-items:center;
+      padding:14px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.14);
+    }
+    .avatar{
+      width:72px; height:72px; border-radius:20px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      overflow:hidden;
+      flex:0 0 auto;
+    }
+    .avatar img{width:100%; height:100%; object-fit:cover}
+    .who .name{font-weight:800}
+    .who .role{color:var(--muted); font-size:14px}
+    .stack{display:flex; flex-wrap:wrap; gap:8px}
+    .tag{
+      font-size:13px;
+      color:var(--muted);
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .quickproof{
+      padding:16px;
+      border-radius:18px;
+      border:1px dashed rgba(255,255,255,.18);
+      background: linear-gradient(135deg, rgba(110,168,254,.10), rgba(139,92,246,.08));
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    /* Sections */
+    section{padding:26px 0}
+    .section-head{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:18px; margin-bottom:14px;
+    }
+    h2{
+      margin:0;
+      font-size:24px;
+      letter-spacing:-.2px;
+    }
+    .lead{margin:0; color:var(--muted); max-width:70ch}
+
+    /* Services */
+    .services{grid-template-columns: repeat(3, 1fr)}
+    .service{padding:18px}
+    .service h3{margin:10px 0 6px; font-size:16px}
+    .service p{margin:0; color:var(--muted); font-size:14px}
+    .icon{
+      width:42px;height:42px;border-radius:14px;
+      display:grid; place-items:center;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .icon svg{width:22px;height:22px; opacity:.95}
+
+    /* Projects */
+    .projects{grid-template-columns: repeat(3, 1fr)}
+    .project{overflow:hidden}
+    .project .thumb{
+      height:150px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(180px 120px at 20% 30%, rgba(110,168,254,.35), transparent 60%),
+        radial-gradient(180px 120px at 90% 0%, rgba(139,92,246,.30), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+    }
+    .project .body{padding:16px}
+    .meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+    .project h3{margin:0 0 6px; font-size:16px}
+    .project p{margin:0; color:var(--muted); font-size:14px}
+    .project .actions{margin-top:12px; display:flex; gap:10px; flex-wrap:wrap}
+
+    /* Process */
+    .process{grid-template-columns: repeat(4, 1fr)}
+    .step{padding:16px}
+    .step .n{
+      width:34px;height:34px;border-radius:12px;
+      display:grid; place-items:center;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      font-weight:800;
+    }
+    .step h3{margin:10px 0 6px; font-size:15px}
+    .step p{margin:0; color:var(--muted); font-size:14px}
+
+    /* Testimonials */
+    .testimonials{grid-template-columns: 1.2fr .8fr}
+    .quotes{padding:18px}
+    blockquote{
+      margin:0;
+      padding:16px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.14);
+      color:var(--muted);
+      font-size:14px;
+    }
+    .who2{margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:10px}
+    .who2 strong{color:var(--text)}
+    .stars{color: #fbbf24; letter-spacing:1px}
+
+    .offer{padding:18px}
+    .offer ul{margin:10px 0 0; padding:0 0 0 18px; color:var(--muted)}
+    .offer li{margin:8px 0}
+
+    /* Contact */
+    .contact{display:grid; grid-template-columns: .9fr 1.1fr; gap:18px}
+    .contact .box{padding:18px}
+    .contact h3{margin:0 0 10px}
+    .contact p{margin:0; color:var(--muted); font-size:14px}
+    form{display:grid; gap:12px; margin-top:12px}
+    label{font-size:13px; color:var(--muted)}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      color:var(--text);
+      outline:none;
+    }
+    input:focus, textarea:focus{border-color: rgba(110,168,254,.55)}
+    textarea{min-height:120px; resize:vertical}
+    .mini{
+      display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; color:var(--muted); font-size:13px
+    }
+    .mini a{color:var(--text); border-bottom:1px dashed rgba(255,255,255,.25)}
+    .mini a:hover{border-bottom-color:rgba(255,255,255,.55)}
+
+    /* Footer */
+    footer{
+      padding:28px 0 40px;
+      color:rgba(233,238,252,.7);
+      font-size:13px;
+    }
+    .foot{
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:16px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-wrap{grid-template-columns:1fr}
+      .services, .projects{grid-template-columns:1fr 1fr}
+      .process{grid-template-columns:1fr 1fr}
+      .testimonials{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      .hero h1{font-size:36px}
+      .kpis{grid-template-columns:1fr 1fr 1fr}
+    }
+    @media (max-width: 620px){
+      .navlinks{display:none}
+      .services, .projects{grid-template-columns:1fr}
+      .kpis{grid-template-columns:1fr}
+      .hero h1{font-size:32px}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class=brand brand-profile" href="#top" aria-label="Accueil">
+  <img src="Pascal702.png" alt="Photo de Pascal" class="nav-avatar">
+  <span class="nav-name">Pascal</span>
+</a>
+          <span class="logo" aria-hidden="true"></span>
+         
+        </a>
+
+        <nav class="navlinks" aria-label="Navigation principale">
+          <a href="#services">Services</a>
+          <a href="#projets">Projets</a>
+          <a href="#process">Méthode</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <a class="btn primary" href="#contact">Demander un devis</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-wrap">
+          <div class="card hero-left">
+            <span class="pill"><span class="dot"></span> Disponible · Missions web & acquisition</span>
+
+            <h1>
+              Des sites web qui <span style="background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent;">vendent</span>,
+              pas juste “jolis”.
+            </h1>
+
+            <p>
+              Webmaster & consultant marketing digital : landing pages, SEO, performance, et optimisation de conversion.
+              Objectif : transformer tes visiteurs en clients (sans magie noire, juste des KPI).
+            </p>
+
+            <div class="hero-cta">
+              <a class="btn primary" href="#projets">Voir les projets</a>
+              <a class="btn" href="#services">Découvrir mes services</a>
+            </div>
+
+            <div class="kpis" aria-label="Indicateurs">
+              <div class="kpi">
+                <div class="v">+50%</div>
+                <div class="l">Conversion sur landing</div>
+              </div>
+              <div class="kpi">
+                <div class="v">SEO</div>
+                <div class="l">Structure & contenus</div>
+              </div>
+              <div class="kpi">
+                <div class="v">24–72h</div>
+                <div class="l">Premières itérations</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="card hero-right">
+            <div class="profile">
+              <div class="avatar" title="Ta photo">
+                <!-- Remplace assets/profile.png par ton image -->
+                <img src="PKmini.jpg" alt="Photo de profil" />
+              </div>
+              <div class="who">
+                <div class="name">Pascal</div>
+                <div class="role">Webmaster · Marketing Digital · SEO</div>
+              </div>
+            </div>
+
+            <div class="stack" aria-label="Compétences clés">
+              <span class="tag">HTML5 / CSS3</span>
+              <span class="tag">WordPress</span>
+              <span class="tag">SEO</span>
+              <span class="tag">Landing pages</span>
+              <span class="tag">Google Ads</span>
+              <span class="tag">Analytics</span>
+            </div>
+
+            <div class="quickproof">
+              <strong style="color:var(--text)">Positionnement :</strong>
+              j’accompagne TPE/PME & indépendants avec un combo <em>design propre</em> + <em>performance</em> + <em>copy orienté résultats</em>.
+              <br /><br />
+              <span class="pill"><span class="dot"></span> Démo portfolio · personnalisable en 10 minutes</span>
+            </div>
+
+            <a class="btn" href="#contact">📩 Prendre contact</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Services</h2>
+            <p class="lead">Des offres claires, livrables concrets, et une obsession : le ROI.</p>
+          </div>
+        </div>
+
+        <div class="grid services">
+          <div class="card service">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h10M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Site vitrine & pages de vente</h3>
+            <p>Structure pro, UX simple, copy orienté conversion, performance & mobile-first.</p>
+          </div>
+
+          <div class="card service">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h16M8 15l3-3 3 2 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>SEO & contenu</h3>
+            <p>Audit, optimisation technique, pages piliers, maillage interne, plan éditorial.</p>
+          </div>
+
+          <div class="card service">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Acquisition & tracking</h3>
+            <p>Google Ads, pixels/événements, analytics, dashboards, tests A/B.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projets">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Projets (démo)</h2>
+            <p class="lead">Ici tu mets des exemples. Même fictifs : l’important c’est de montrer ta méthode et le résultat.</p>
+          </div>
+          <a class="btn small" href="#contact">Créer ton projet</a>
+        </div>
+
+        <div class="grid projects">
+          <article class="card project">
+            <div class="thumb" role="img" aria-label="Aperçu projet 1"></div>
+            <div class="body">
+              <h3>Landing page · Coach / Service</h3>
+              <p>Objectif : prise de RDV. Copy + sections preuve + CTA + formulaire.</p>
+              <div class="meta">
+                <span class="tag">CRO</span><span class="tag">UI</span><span class="tag">Mobile-first</span>
+              </div>
+              <div class="actions">
+                <a class="btn small" href="#">Voir la démo</a>
+                <a class="btn small" href="#">Étude de cas</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="thumb" role="img" aria-label="Aperçu projet 2"></div>
+            <div class="body">
+              <h3>Site vitrine · Artisan / PME</h3>
+              <p>Objectif : crédibilité + contact. SEO local, pages services, avis.</p>
+              <div class="meta">
+                <span class="tag">SEO local</span><span class="tag">Performance</span><span class="tag">Copy</span>
+              </div>
+              <div class="actions">
+                <a class="btn small" href="#">Voir la démo</a>
+                <a class="btn small" href="#">Étude de cas</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="thumb" role="img" aria-label="Aperçu projet 3"></div>
+            <div class="body">
+              <h3>Refonte · E-commerce</h3>
+              <p>Objectif : panier. UX fiche produit, trust, vitesse, tracking.</p>
+              <div class="meta">
+                <span class="tag">UX</span><span class="tag">Analytics</span><span class="tag">A/B tests</span>
+              </div>
+              <div class="actions">
+                <a class="btn small" href="#">Voir la démo</a>
+                <a class="btn small" href="#">Étude de cas</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Méthode</h2>
+            <p class="lead">Une approche “projet” : cadrer → produire → mesurer → optimiser. (Oui, c’est sexy.)</p>
+          </div>
+        </div>
+
+        <div class="grid process">
+          <div class="card step">
+            <div class="n">1</div>
+            <h3>Cadrage</h3>
+            <p>Objectifs, cible, offre, KPI, contraintes. On évite le flou artistique.</p>
+          </div>
+          <div class="card step">
+            <div class="n">2</div>
+            <h3>Maquette & copy</h3>
+            <p>Structure, hiérarchie, messages, CTA. Le fond avant la peinture.</p>
+          </div>
+          <div class="card step">
+            <div class="n">3</div>
+            <h3>Intégration</h3>
+            <p>HTML/CSS (ou WordPress), performance, responsive, accessibilité.</p>
+          </div>
+          <div class="card step">
+            <div class="n">4</div>
+            <h3>Mesure & itérations</h3>
+            <p>Tracking, analytics, améliorations. Le site devient un actif, pas un PDF.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Preuves & retours (démo)</h2>
+            <p class="lead">Ajoute 2–3 témoignages. Même courts. Même “simulés” au début, en attendant les vrais.</p>
+          </div>
+        </div>
+
+        <div class="grid testimonials">
+          <div class="card quotes">
+            <blockquote>
+              “Livraison rapide, page claire, et surtout : des demandes qualifiées.
+              On a enfin un site qui bosse pendant qu’on dort.”
+              <div class="who2">
+                <span><strong>Client A</strong> · PME</span>
+                <span class="stars" aria-label="5 étoiles">★★★★★</span>
+              </div>
+            </blockquote>
+
+            <div style="height:12px"></div>
+
+            <blockquote>
+              “Audit SEO + corrections : on a gagné en visibilité et en vitesse.
+              Et mon site a arrêté de ramer comme un vieux vélo.”
+              <div class="who2">
+                <span><strong>Client B</strong> · Indépendant</span>
+                <span class="stars" aria-label="5 étoiles">★★★★★</span>
+              </div>
+            </blockquote>
+          </div>
+
+          <div class="card offer">
+            <h3>Pack de démarrage</h3>
+            <p style="color:var(--muted); font-size:14px; margin:0">
+              Pour une mise en ligne rapide et pro.
+            </p>
+            <ul>
+              <li>1 landing page orientée conversion</li>
+              <li>SEO on-page de base + performance</li>
+              <li>Formulaire + tracking (GA4 / events)</li>
+              <li>Livraison + guide d’utilisation</li>
+            </ul>
+            <div style="height:12px"></div>
+            <a class="btn primary" href="#contact">Obtenir une estimation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Contact</h2>
+            <p class="lead">Tu veux un site, une landing, ou un plan SEO ? Donne-moi le contexte et je te réponds vite.</p>
+          </div>
+        </div>
+
+        <div class="contact">
+          <div class="card box">
+            <h3>Coordonnées</h3>
+            <p>
+              📍 France · Remote / Hybride<br />
+              ⏱️ Réponse : 24–48h<br />
+              ✅ Devis clair, sans surprises
+            </p>
+
+            <div class="mini" aria-label="Liens">
+              <span>LinkedIn : <a href="#">www.linkedin.com/in/pascalkord</a></span>
+              <span>Email : <a href="#">pascalkord@gmail.com</a></span>
+              <span>Portfolio : <a href="#projets">voir</a></span>
+            </div>
+          </div>
+
+          <div class="card box">
+            <h3>Demande rapide</h3>
+            <form onsubmit="event.preventDefault(); alert('Démo : formulaire non connecté.');">
+              <div>
+                <label for="name">Nom</label>
+                <input id="name" name="name" placeholder= >
+              </div>
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder=>
+              </div>
+              <div>
+                <label for="msg">Besoin</label>
+                <textarea id="msg" name="msg" placeholder=></textarea>
+              </div>
+              <button class="btn primary" type="submit">Envoyer</button>
+            </form>
+            <p style="margin:10px 0 0; color:var(--muted); font-size:13px">
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="foot">
+          <span>© <span id="y"></span> Pascal K— Portfolio</span>
+          <span>Conçu en HTML5/CSS3 · Simple, rapide, efficace.</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
